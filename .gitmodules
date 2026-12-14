@@ -1,0 +1,3 @@
+[submodule ".claude/skills/over-and-out"]
+	path = .claude/skills/over-and-out
+	url = https://github.com/liranror/over-and-out.git
