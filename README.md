@@ -1,4 +1,4 @@
-# brainnerr
+# brainerr
 
 **A brain for Claude Code.** A markdown knowledge base in git, plus a `CLAUDE.md` operating system, hooks and skills - so your assistant remembers across sessions, boots from a small digest, and closes every session with nothing lost.
 
@@ -8,12 +8,12 @@ Claude Code forgets everything when a session ends. The decisions, the correctio
 
 The fix is not a bigger context window. It is a brain the assistant reads from at the start and writes to at the end. And a boot that stays small, because whatever you load at boot you pay for at every start and every compaction.
 
-brainnerr is that brain, as a template. It is the generic skeleton of a private vault that has run 500+ sessions over six months of a real business.
+brainerr is that brain, as a template. It is the generic skeleton of a private vault that has run 500+ sessions over six months of a real business.
 
 ## What's in the box
 
 ```
-brainnerr/
+brainerr/
   README.md
   CLAUDE.md                        the operating system - loaded every turn, one line per rule
   LICENSE                          MIT
@@ -100,7 +100,7 @@ Then you close the window. Nothing is lost.
 
 1. Click **Use this template** on GitHub, or clone with the submodule:
    ```bash
-   git clone --recurse-submodules https://github.com/liranror/brainnerr.git my-brain
+   git clone --recurse-submodules https://github.com/liranror/brainerr.git my-brain
    ```
 2. Fill `knowledge/me/profile.md` - who you are, what you do, how you work.
 3. Replace the placeholders in `CLAUDE.md`: `<your name>`, `<assistant>`, `<your task board>`. Give your assistant a name. It makes the feedback loop feel like talking to someone, and it makes rules easier to write.
@@ -123,6 +123,6 @@ Optional. `knowledge/` opens as an Obsidian vault and the wiki links work there.
 
 ## Who made this
 
-[Liran Rorlich](https://liran.ai) - AI transformation strategist. I don't code. I run my business through Claude Code and a markdown vault, and brainnerr is the structure every one of those sessions runs on. The session-close skill has its own page: [liran.ai/skills/overnout](https://liran.ai/skills/overnout/).
+[Liran Rorlich](https://liran.ai) - AI transformation strategist. I don't code. I run my business through Claude Code and a markdown vault, and brainerr is the structure every one of those sessions runs on. The session-close skill has its own page: [liran.ai/skills/overnout](https://liran.ai/skills/overnout/).
 
 MIT licensed. Issues and PRs welcome.
