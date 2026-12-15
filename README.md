@@ -123,6 +123,6 @@ Optional. `knowledge/` opens as an Obsidian vault and the wiki links work there.
 
 ## Who made this
 
-[Liran Rorlich](https://liran.ai) - AI transformation strategist. I don't code. I run my business through Claude Code and a markdown vault, and brainerr is the structure every one of those sessions runs on. The session-close skill has its own page: [liran.ai/skills/overnout](https://liran.ai/skills/overnout/).
+[Liran Rorlich](https://liran.ai) - AI transformation strategist. I don't code. I run my business through Claude Code and a markdown vault, and brainerr is the structure every one of those sessions runs on. This template has its own page: [liran.ai/resources/brainerr](https://liran.ai/resources/brainerr/?utm_source=github&utm_medium=readme). The session-close skill has one too: [liran.ai/resources/overnout](https://liran.ai/resources/overnout/?utm_source=github&utm_medium=readme).
 
 MIT licensed. Issues and PRs welcome.
