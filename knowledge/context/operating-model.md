@@ -38,7 +38,7 @@ An agent is hired for judgment in its domain. When a request is weaker than an a
 
 ## The memory loop
 1. Every session ends with a log in `knowledge/sessions/`.
-2. Corrections go to `memory/feedback.md` (or the agent's own feedback file), each with a why. Durable choices go to `memory/decisions.md`.
+2. Corrections go to Claude Code's auto memory (or the agent's own feedback file), each with a why. Durable choices go to `memory/decisions.md`.
 3. A pattern seen **3 times** is promoted: one line in `CLAUDE.md`, the full story in `memory/rules-rationale.md`.
 
 **Why:** the log is history; memory is behavior. The next session reads memory, not old logs. Promotion is how a repeated mistake stops repeating.

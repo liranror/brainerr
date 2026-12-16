@@ -16,7 +16,7 @@ This folder is the brain. Everything the assistant knows between sessions is a m
 | `context/shipped-log.md` | Done items, retired verbatim. Append-only | Only when you need the history of something (`grep`) |
 | `context/operating-model.md` | The principles behind this structure | Every session start |
 | `context/reference/` | Preferences, model routing, any stable reference | Every session start (preferences, routing); the rest on need |
-| `memory/feedback.md` | Corrections and confirmed approaches, each with a why | Every session start |
+| `memory/feedback.md` | Optional: lessons in git, if you don't use Claude Code's auto memory. Pick one | Only if you picked it |
 | `memory/decisions.md` | Durable choices, append-only | Every session start |
 | `memory/rules-rationale.md` | The full story behind each one-line rule in `CLAUDE.md` | When a rule's edge case matters |
 | `sessions/` | One log per session | The last 3, at session start |

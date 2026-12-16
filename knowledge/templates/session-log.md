@@ -15,7 +15,7 @@ type: reference
 - <decision - also in memory/decisions.md if durable>
 
 ## Learned / corrected
-- <also in memory/feedback.md if it changes behavior>
+- <also in auto memory if it changes behavior>
 
 ## Evidence
 - <the proving check and its result - the command, the row, the screenshot path>

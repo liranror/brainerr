@@ -6,7 +6,7 @@ type: reference
 
 # Why each rule in CLAUDE.md exists
 
-`CLAUDE.md` loads on every turn of every session, so every rule there is one line. This file is where the line came from. Keep the two in sync: when a pattern is promoted to `CLAUDE.md`, write its story here under the same heading, and link the feedback entries that earned it.
+`CLAUDE.md` loads on every turn of every session, so every rule there is one line. This file is where the line came from. Keep the two in sync: when a pattern is promoted to `CLAUDE.md`, write its story here under the same heading, and name the lessons that earned it.
 
 The entries below are the stories behind the rules this template ships with. Replace them with your own as your rules change; keep the shape.
 
@@ -53,4 +53,4 @@ The entries below are the stories behind the rules this template ships with. Rep
 
 ## A pattern seen 3× gets promoted
 **The rule:** third occurrence ⇒ a line in `CLAUDE.md`.
-**Why:** the memory loop only compounds if promotion actually happens. The count lives in `feedback.md`, and it is only checkable if you grep before you add.
+**Why:** the memory loop only compounds if promotion actually happens. The count lives in the lesson itself (auto memory, or the agent's `feedback.md`), and it is only checkable if you search before you add.

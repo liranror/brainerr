@@ -37,7 +37,7 @@ brainerr/
         preferences.md             how you want output written
         model-routing.md           which model runs which kind of task
     memory/
-      feedback.md                  corrections + confirmed approaches, each with a why
+      feedback.md                  optional: lessons in git instead of auto memory (pick one)
       decisions.md                 append-only decision ledger
       rules-rationale.md           the full story behind every one-line rule in CLAUDE.md
     sessions/                      one log per session: YYYY-MM-DD-topic-slug.md
@@ -58,7 +58,7 @@ What `.claude/settings.json` does:
 
 ## How a session runs
 
-**Boot.** You open Claude Code in the repo. The hook injects the digest - a few KB of "what's going on right now". `CLAUDE.md` tells the assistant what to read next: your profile, your preferences, `working.md`, your goals, memory, the last three session logs. It starts oriented.
+**Boot.** You open Claude Code in the repo. The hook injects the digest - a few KB of "what's going on right now". `CLAUDE.md` tells the assistant what to read next: your profile, your preferences, `working.md`, your goals, your decisions, the last three session logs. Claude Code loads the index of its own auto memory by itself. It starts oriented.
 
 **Work.** You work. The assistant writes deliverables to `knowledge/outputs/`, tasks to your task board, and decisions as they happen.
 
@@ -68,9 +68,10 @@ What `.claude/settings.json` does:
 2. Writes the session log.
 3. Updates `working.md`, retires done items to `shipped-log.md`, regenerates the digest.
 4. Files every open task on your task board.
-5. Writes corrections to `memory/feedback.md` and durable choices to `memory/decisions.md`.
-6. Commits by explicit path and pushes.
-7. Tells you what it saved, in a few lines.
+5. Saves lessons to Claude Code's auto memory and durable choices to `memory/decisions.md`.
+6. If you stopped mid-work, books a calendar event with the exact prompt to resume.
+7. Commits by explicit path and pushes.
+8. Checks that it all landed, then tells you what is still open, what is waiting on you, and anything that failed.
 
 Then you close the window. Nothing is lost.
 
@@ -80,9 +81,15 @@ Then you close the window. Nothing is lost.
 
 **Absolute caps.** `working.md` 40KB, digest 14KB. Not "keep it short" - a number the boot hook checks. Relative caps grow with the file they measure. The boot payload is paid at every start and every compaction, so bloat is paid again and again.
 
-**The memory loop.** Every correction goes to `memory/feedback.md` with a why. Every durable choice goes to `memory/decisions.md`. When the same pattern shows up three times, it gets promoted to a one-line rule in `CLAUDE.md`. That is how the system compounds instead of repeating mistakes.
+**The memory loop.** Every correction goes to Claude Code's auto memory with a why. Every durable choice goes to `memory/decisions.md`. When the same pattern shows up three times, it gets promoted to a one-line rule in `CLAUDE.md`. That is how the system compounds instead of repeating mistakes.
 
-**The task board is the single source of truth.** One place for tasks - Notion, Linear, a markdown file, your pick. `working.md` mirrors it. A task that lives only in chat does not exist.
+Auto memory is on by default and stays on your machine. To keep it in git with the rest of the brain, point it into the repo in `.claude/settings.local.json` (absolute path, or one that starts with `~/`):
+
+```json
+{ "autoMemoryDirectory": "~/my-brain/knowledge/memory/auto" }
+```
+
+**The task board is the single source of truth.** One place for tasks - Notion, Linear, a markdown file, your pick. It holds what a person or an agent has to do; follow-ups the assistant checks itself stay in `working.md` with a date, and your reminders go to your calendar. A task that lives only in chat does not exist.
 
 **Evidence before "done".** Before claiming something works, run the check that proves it - fresh, now. And make sure the check can go red: a test that passes no matter what is not a test. The same bar applies to "it's missing" or "it failed".
 
@@ -113,7 +120,7 @@ The first few sessions fill `working.md` and memory. After that, every session s
 
 ## Skills
 
-`over-and-out` is the first. It ships as a submodule at `.claude/skills/over-and-out`. Its "Adapt these paths first" table maps onto this layout one to one: `<vault>` is `knowledge/`, and `sessions/`, `context/working.md`, `context/boot-digest.md`, `context/shipped-log.md` and `memory/` are already where the skill expects them. The only thing to name is your task board.
+`over-and-out` is the first. It ships as a submodule at `.claude/skills/over-and-out`. Its "Adapt these paths first" table maps onto this layout one to one: `<vault>` is `knowledge/`, and `sessions/`, `context/working.md`, `context/boot-digest.md`, `context/shipped-log.md` and `memory/` are already where the skill expects them. Lessons go to auto memory. The only thing to name is your task board.
 
 More are coming. Each one drops into `.claude/skills/` without touching `CLAUDE.md`.
 
