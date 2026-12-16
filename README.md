@@ -4,7 +4,7 @@
 
 ## Why
 
-Claude Code forgets everything when a session ends. The decisions, the corrections, the half-finished threads - they live in a chat you will never reopen. The next session starts blind, and you spend the first ten minutes rebuilding your own state.
+Claude Code remembers bits. Its built-in memory keeps lessons it picks up along the way, on one machine. The full picture - what's open, what you decided and why, the half-finished threads - still lives in a chat you will never reopen. The next session starts with fragments, and you rebuild the rest by hand.
 
 The fix is not a bigger context window. It is a brain the assistant reads from at the start and writes to at the end. And a boot that stays small, because whatever you load at boot you pay for at every start and every compaction.
 
@@ -105,9 +105,16 @@ Auto memory is on by default and stays on your machine. To keep it in git with t
 
 ## Quick start
 
-1. Click **Use this template** on GitHub, or clone with the submodule:
+1. Get your own copy, in your own **private** GitHub repo. Click **Use this template** on GitHub, choose Private, then clone your new repo with the submodule:
    ```bash
-   git clone --recurse-submodules https://github.com/liranror/brainerr.git my-brain
+   git clone --recurse-submodules https://github.com/<you>/my-brain.git
+   ```
+   Check `.claude/skills/over-and-out`. If it is empty, run `git submodule update --init`. If it is missing, run `git submodule add --force https://github.com/liranror/over-and-out.git .claude/skills/over-and-out`.
+
+   Cloned this repo directly instead? Then `origin` still points here and "over and out" has nowhere to back up your work. Create an empty private repo on GitHub and connect your copy to it:
+   ```bash
+   git remote set-url origin https://github.com/<you>/my-brain.git
+   git push -u origin main
    ```
 2. Fill `knowledge/me/profile.md` - who you are, what you do, how you work.
 3. Replace the placeholders in `CLAUDE.md`: `<your name>`, `<assistant>`, `<your task board>`. Give your assistant a name. It makes the feedback loop feel like talking to someone, and it makes rules easier to write.
